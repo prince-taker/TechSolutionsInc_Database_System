@@ -1,0 +1,18 @@
+-- Purpose: Track equipment and licenses allocated to projects
+CREATE FUNCTION fn_TrackEquipmentToProjects()
+RETURNS TABLE
+AS
+RETURN
+SELECT 
+    p.PROJECT_NAME,
+    p.PROJECT_STATUS,
+    i.ITEM_NAME,
+    i.CATEGORY,
+    ia.QUANTITY_ASSIGNED,
+    ia.ASSIGNMENT_DATE,
+    ia.RETURN_DATE
+FROM Inventory.INVENTORY_ASSIGNMENT ia
+JOIN Inventory.INVENTORY i ON ia.INVENTORY_ID = i.INVENTORY_ID
+JOIN Projects.PROJECT p ON ia.ENTITY_ID = p.PROJECT_ID
+WHERE ia.ENTITY_TYPE = 'Project'
+    AND (ia.RETURN_DATE IS NULL OR ia.RETURN_DATE > GETDATE());

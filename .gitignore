@@ -1,0 +1,8 @@
+# Visual Studio / SQL Server Management Studio files
+.vs/
+*.ssmssln
+*.ssms_suo
+# Temporary or generated files
+_archive/
+# Sensitive files (if recreated or accidentally added)
+# SCOA031-Project-Group14/group 14 register .pdf

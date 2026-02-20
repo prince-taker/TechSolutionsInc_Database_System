@@ -1,0 +1,22 @@
+CREATE ROLE IT_Support_Role;
+
+-- Grant permissions to view support tickets
+GRANT SELECT, INSERT, UPDATE ON Support.SUPPORT_TICKET TO IT_Support_Role;
+
+GRANT SELECT ON Views.ClientBasicInfo TO IT_Support_Role;
+
+GRANT SELECT ON Views.EmployeeBasicInfo To IT_Support_Role;
+
+GRANT SELECT ON Views.ProjectBasicInfo TO IT_Support_Role;
+
+DENY SELECT, INSERT, UPDATE, DELETE ON HR.PAYROLL TO IT_Support_Role;
+
+DENY SELECT, INSERT, UPDATE, DELETE ON HR.PERFORMANCE_REVIEW TO IT_Support_Role;
+
+DENY SELECT, INSERT, UPDATE, DELETE ON SALES.CONTRACT TO IT_Support_Role;
+
+DENY SELECT, INSERT, UPDATE, DELETE ON Sales.CLIENT_INTERACTION TO IT_Support_Role;
+
+-- Grant permissions to manage inventory
+GRANT SELECT, INSERT, UPDATE ON Inventory.INVENTORY TO IT_Support_Role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON Inventory.INVENTORY_ASSIGNMENT TO IT_Support_Role;
